@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Instrument+Serif:ital@0;1&display=swap');
+   </style>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="nav">
+        <div class="nav__img">
+             <img src="https://png.pngtree.com/template/20200520/ourmid/pngtree-abstract-modern-u-shape-shopping-cart-logo-template-vector-logo-for-image_373685.jpg">
+            </div>
+             <ul class="nav__list" id="items">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Login</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+         <div class="nav__icon" id="menuicon">
+        <img src="https://cdn-icons-png.flaticon.com/128/6037/6037456.png" onclick="toggleMenu()">
+       </div>
+    </div>
+    
+    <div class="container"></div>
+    <div class="footer">
+       <div class="footer__items">
+  
+    <ul class="footer__list">
+      <h3 class="footer__title">Quick Links</h3>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Login</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+   <div class="footer__items">
+    <h3 class="footer__title">Connect With Us</h3>
+    <div class="footer__contact">
+    
+      <div class="footer__contact--img">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8lv-iEOWtRxGDqsOR-Pa1kIiqN298569zVA&s">
+        <span>QuickCart</span>
+      </div>
+
+      <div class="footer__contact--img">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/016/716/481/small/facebook-icon-free-png.png">
+        <span>QuickCart</span>
+      </div>
+
+      <div class="footer__contact--img">
+        <img src="https://img.freepik.com/premium-vector/whatsapp-app-round-icon-popular-messenger-social-media-logo_277909-873.jpg?semt=ais_incoming&w=740&q=80">
+        <span>+91 9988776655</span>
+      </div>
+
+    </div>
+
+
+</div>
+
+    </div>
+       
+      
+    
+    <script>
+      let getProducts = () => {
+        let products = fetch("https://dummyjson.com/products")
+          .then((response) => {
+            if (!response.ok) {
+              console.log("errorFound");
+            }
+            return response.json();
+          })
+          .then((data) => data.products)
+          .catch((err) => console.log(err));
+        //console.log(products);
+        return products;
+      };
+      (async () => {
+        let result = await getProducts();
+        //console.log(result)
+        let grid = document.querySelector(".container");
+        result.map((data) => {
+          console.log(data);
+          let card = document.createElement("div");
+          let fullDesc = data.description;
+          let shortDesc = fullDesc.slice(0,50) + '...';
+          card.innerHTML = `<img src= ${data.images[0]} width="100%">
+        <h2>${data.title}</h2>
+       <p class="desc" data-full="${fullDesc}">${shortDesc} <br>
+        <button onclick="toggleBtn(this)">more</button></p>
+        <p>${data.price}</p>
+
+        `;
+        grid.appendChild(card);
+        });
+      })();
+    
+function toggleBtn(btn) {
+   var p = btn.parentNode;
+   var full = p.getAttribute('data-full');
+   if (btn.innerHTML === 'more') {
+      p.innerHTML = full + ' <button onclick="toggleBtn(this)">less</button>';
+   } else {
+      p.innerHTML = full.slice(0,50) + '... <button onclick="toggleBtn(this)">more</button>';
+   }
+}
+
+      
+    
+function toggleMenu() {
+    var menu = document.getElementById("items");
+    if (menu.style.display === "flex") {
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "flex";
+    }
+}
+</script>
+
+  
+    
+    
+    
+  </body>
+</html>
