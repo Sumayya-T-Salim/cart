@@ -39,6 +39,7 @@ body{
     list-style: none;
     gap: 10px;
     z-index: 1000;
+    background-color: rgb(4, 4, 70);
 }
 
 .nav__list a {
@@ -48,6 +49,7 @@ body{
     padding: 5px 0;
     display: block;
     text-align: center;
+    
   
 }
 .nav__list a:hover{
@@ -154,6 +156,8 @@ button{
         flex-direction: row;       
         gap: 30px; 
         margin-left: auto;
+        
+        
     }
     .nav__list a{
         display: flex;
